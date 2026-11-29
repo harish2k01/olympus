@@ -85,7 +85,9 @@ metadata:
   name: olympus-backend
   namespace: olympus
 spec:
-  replicas: 1
+  # Off until the history write churn is fixed: it writes heavily to the SSD.
+  # Set back to 1 to run it.
+  replicas: 0
   strategy: {type: Recreate}
   selector:
     matchLabels: {app: olympus-backend}
